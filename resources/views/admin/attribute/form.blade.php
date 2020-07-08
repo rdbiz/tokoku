@@ -56,6 +56,7 @@
 										<div class="form-group">
 											<label>Validation</label>
 											<select name="validation" class="form-control @error('validation') is-invalid @enderror">
+													<option value=""></option>
 												@foreach($validation as $key=>$validation)
 													<option value="{{$key}}" {{(old('validation')??$attribute->validation??'') == $key?'selected':''}}>{{$validation}}</option>
 												@endforeach
