@@ -5,7 +5,9 @@ namespace App\Http\Controllers\admin;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Http\Requests\AttributesRequest;
+use App\Http\Requests\AttributeOptionRequest;
 use App\Model\Attribute;
+use App\Model\AttributeOption;
 
 class AttributeController extends Controller
 {
@@ -82,5 +84,56 @@ class AttributeController extends Controller
     	$attribute = Attribute::findOrFail($id);
     	$attribute->delete();
     	return redirect('/admin/attributes')->with('pesan',"Attribut $attribute->name telah di hapus");
+    }
+
+    public function option($id)
+    {
+    	$this->data['attribute'] = Attribute::findOrFail($id);
+    	return view('admin.attribute.option',$this->data);
+    }
+
+    public function storeOption(AttributeOptionRequest $request,$id)
+    {
+    	//dd($request->name);
+    	$request = $request->except('_token');
+    	$request['name'] = $request['name'];
+    	$request['attribute_id'] = $id;
+    	AttributeOption::create($request);
+
+    	return redirect('/admin/attributes/'.$id.'/options')->with('pesan',"Success");
+    }
+
+    public function editOption($id)
+    {
+    	//salah
+    	// $attributeOption = $attribute->attributeOptions;
+    	// $attributeOption = $attributeOption->where('id',$id)->first();
+
+    	//dd($attributeOption);
+
+    	$attributeOption = AttributeOption::findOrFail($id);
+    	$this->data['attribute'] = $attributeOption->attribute;
+    	$this->data['attributeOption'] = $attributeOption;
+    	return view('admin.attribute.option',$this->data);
+    }
+
+    public function updateOption(Request $request, $id)
+    {
+    	//dump($request);
+    	$request['attribute_id'] = $id;
+    	$attributeOption = AttributeOption::findOrFail($id);
+    	$attributeOption->update($request->all());
+
+    	return redirect('/admin/attributes/'.$attributeOption->attribute->id.'/options')->with('pesan',"update success");
+    }
+
+    public function deleteOption($id)
+    {
+    	$attributeOption = AttributeOption::findOrFail($id);
+    	$attribute = $attributeOption->attribute;
+    	//dd($attribute->id);
+    	$attributeOption->delete();
+
+    	return redirect('/admin/attributes/'.$attribute->id.'/options')->with('pesan',"delete success");
     }
 }
