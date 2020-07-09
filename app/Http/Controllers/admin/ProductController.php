@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\DB;
 use App\Model\Product;
 use App\Model\Category;
 use App\Model\ProductImage;
+use App\Model\Attribute;
 use App\Http\Requests\ProductImageRequest;
 
 class ProductController extends Controller
@@ -23,6 +24,8 @@ class ProductController extends Controller
     public function __construct()
     {
         $this->data['status'] = Product::status();
+        //menambakan type pada array data dan meletakkan pada function construct untuk ditampilkan pada inputan type dan akan otomatis dijalankan pada saat instansiasi objek
+        $this->data['types'] = Product::types();
     }
 
     public function index()
@@ -39,11 +42,18 @@ class ProductController extends Controller
     public function create()
     {
         $categories = Category::orderBy('name','asc')->get();
+        $configurableAttributes = $this->getConfigurableAttributes();
         $this->data['productID'] = 0;
         $this->data['categories'] = $categories;
         $this->data['product'] = null;
         $this->data['category_ids'] = [];
+        $this->data['configurableAttributes'] = $configurableAttributes;
         return view('admin.product.form',$this->data);
+    }
+
+    private function getConfigurableAttributes()
+    {
+        return Attribute::where('is_configurable',true)->get();
     }
 
     /**

@@ -3,7 +3,7 @@
 @section('content')
 @php
 $formTitle = !empty($product) ? 'Update' : 'New';
-dump(old());
+//dd($configurableAttributes[0]->attributeOptions);
 @endphp
 	<div class="content-wrapper">
 		<div class="content">
@@ -30,6 +30,14 @@ dump(old());
 									@error('sku')
 									<div class="text-danger">{{$message}}</div>
 									@enderror
+								</div>
+								<div class="col-md-12 mb-3">
+									<label>Type</label>
+									<select name="type" class="form-control product-type">
+										@foreach($types as $key=>$type)
+											<option value="{{$key}}">{{$type}}</option>
+										@endforeach
+									</select>
 								</div>
 								<div class="col-md-12 mb-3">
 									<label>Name Product</label>
@@ -59,6 +67,19 @@ dump(old());
 									@error('category_ids')
 									<div class="text-danger">{{$message}}</div>
 									@enderror
+								</div>
+								<div class="col-md-12 mb-3 configurable-attributes">
+									@if(!empty($configurableAttributes) && empty($product))
+									<p class="col-form-label">Configurable Attributes</p>
+										@foreach($configurableAttributes as $key=> $configurableAttribute)
+									<label>{{$configurableAttribute->name}} <br><span>*Use CTRL+click for chose multiple choice</span></label>
+									<select name="{{$configurableAttribute->code}}" class="form-control" multiple>
+											@foreach($configurableAttribute->attributeOptions as $attributeOption)
+											<option value="{{--$configurableAttribute->code--}}{{$attributeOption->id}}">{{$attributeOption->name}}</option>
+											@endforeach}}
+									</select>
+										@endforeach
+									@endif
 								</div>
 								<div class="col-md-12 mb-3">
 									<label>Short Description</label>

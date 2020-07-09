@@ -236,7 +236,26 @@
 <script src="/js/map.js"></script>
 <script src="{{asset('/js/custom.js')}}"></script>
 {{--<script src="{{asset('/js/my-app.js')}}"></script>--}}}
+<script type="text/javascript">
+  function showHideConfigurationAttributes()
+  {
+    var productType = $(".product-type").val();
 
+    if(productType == 'configurable')
+    {
+      $(".configurable-attributes").show();
+    }else{
+      $(".configurable-attributes").hide();
+    }
+  }
+
+  $(function(){
+    showHideConfigurationAttributes();
+    $(".product-type").change(function(){
+      showHideConfigurationAttributes();
+    });
+  });
+</script>
 
 
 
