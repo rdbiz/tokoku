@@ -33,7 +33,7 @@
 								<td>{{$product->name}}</td>
 								<td>{{$product->sku}}</td>
 								<td>Rp.{{number_format($product->price,0,',','.')}}</td>
-								<td>{{$product->status}}</td>
+								<td>{{$product->getStatus()}}</td>
 								<td class="text-center">
 									<a href="{{route('products.edit',['product'=>$product->id])}}" class="btn btn-sm btn-info">Update</a>
 									<form action="{{route('products.destroy',['product'=>$product->id])}}" method="post" style="display: inline;" onclick="confirm('Are you sure want to delete?');">

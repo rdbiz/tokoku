@@ -4,6 +4,8 @@
 @php
 $formTitle = !empty($product) ? 'Update' : 'New';
 //dd($configurableAttributes[0]->attributeOptions);
+//dump(old());
+//dd($product->productInventory);
 @endphp
 	<div class="content-wrapper">
 		<div class="content">
@@ -21,7 +23,7 @@ $formTitle = !empty($product) ? 'Update' : 'New';
 							<form action="{{route('products.update',['product'=>$product->id])}}" method="post" enctype="multipart/form-data">@method('patch') @csrf
 							@else
 							<form action="{{route('products.store')}}" method="post">
-							@csrf
+							@csrf 
 							@endif
 							<div class="form-row">
 								<div class="col-md-12 mb-3">
@@ -46,22 +48,22 @@ $formTitle = !empty($product) ? 'Update' : 'New';
 									<div class="text-danger">{{$message}}</div>
 									@enderror
 								</div>
-								<div class="col-md-12 mb-3">
+								{{-- <div class="col-md-12 mb-3">
 									<?php
-									$price = (old('price'))??$product->price??'';
+									//$price = (old('price'))??$product->price??'';
 									?>
 									<label>Price</label>
-									<input type="number" name="price" class="form-control @error('price') id-invalid @enderror" value="{{$price !== '' ? {{--number_format($price,0,',','.')--}}$price : ''}}" style="-moz-appearance: textfield;" placeholder="Price">
+									 <input type="number" name="price" class="form-control @error('price') id-invalid @enderror" value="{{$price !== '' ? number_format($price,0,',','.')$price : ''}}" style="-moz-appearance: textfield;" placeholder="Price"> 
 									@error('price')
 									<div class="text-danger">{{$message}}</div>
 									@enderror
-								</div>
+								</div> --}}
 								<div class="col-md-12 mb-3">
 									<label>Category</label>
 									<select name="category_ids" class="form-control">
 										<option value="">--Choose Chategory--</option>
 										@foreach($categories as $value)
-										<option value="{{$value->id}}" {{(old('category_ids')??$category['id']??'')==$value->id?'selected':''}}>{{$value->name}}</option>
+										<option value="{{$value->id}}" {{(old('category_ids')??$category->id??'')==$value->id?'selected':''}}>{{$value->name}}</option>
 										@endforeach
 									</select>
 									@error('category_ids')
@@ -73,7 +75,7 @@ $formTitle = !empty($product) ? 'Update' : 'New';
 									<p class="col-form-label">Configurable Attributes</p>
 										@foreach($configurableAttributes as $key=> $configurableAttribute)
 									<label>{{$configurableAttribute->name}} <br><span>*Use CTRL+click for chose multiple choice</span></label>
-									<select name="{{$configurableAttribute->code}}" class="form-control" multiple>
+									<select name="{{$configurableAttribute->code.'[]'}}" class="form-control" multiple>
 											@foreach($configurableAttribute->attributeOptions as $attributeOption)
 											<option value="{{--$configurableAttribute->code--}}{{$attributeOption->id}}">{{$attributeOption->name}}</option>
 											@endforeach}}
@@ -81,6 +83,13 @@ $formTitle = !empty($product) ? 'Update' : 'New';
 										@endforeach
 									@endif
 								</div>
+								@if(!empty($product))
+									@if($product->type == 'configurable')
+										@include('admin.product.configurable')
+									@else
+										@include('admin.product.single')
+									@endif
+								@endif
 								<div class="col-md-12 mb-3">
 									<label>Short Description</label>
 									<input type="text" name="short_description" placeholder="Short Description" class="form-control @error('short_description') is-invalid @enderror" value="{{old('short_description')??$product->short_description??''}}">

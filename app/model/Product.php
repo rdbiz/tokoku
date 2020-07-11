@@ -56,6 +56,12 @@ class Product extends Model
     	];
     }
 
+    public function getStatus()
+    {
+        $statuses = self::status();
+        return isset($this->status) ? $statuses[$this->status] : null; 
+    }
+
     public static function types()
     {
         return [

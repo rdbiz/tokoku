@@ -24,18 +24,29 @@ class ProductRequest extends FormRequest
     public function rules()
     {
         if ($this->method() == 'PATCH') {
-            $sku = 'required|unique:products,sku,'.$this->get('id');
-            $name = 'required|unique:products,name,'.$this->get('id');
+            $type = '';
+            $sku = 'required'.$this->get('id');
+            $name = 'required'.$this->get('id');
+            $qty = '';
+
+            if($this->get('type') == 'simple')
+            {
+                $qty = '';
+                $price = 'required';
+            }
         }
         else
         {
             $sku = 'required|unique:products,sku';
             $name = 'required|unique:products,name';
+            $qty = '';
         }
         return [
             'sku'=>$sku,
             'name'=>$name,
+            'type'=>'required',
             'weight'=>'numeric',
+            'qty'=>$qty,
             'price'=>'',
             'status'=>'required',
         ];
