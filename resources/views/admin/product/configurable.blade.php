@@ -23,7 +23,7 @@
 	<div class="col-md-2">
 		<div class="form-group">
 			<label>Quantity</label>
-			<input type="text" name="{{'variants['.$variant->id.'][qty]'}}" value="{{old('qty')??$product->productInventory->qty??''}}" class="form-control">
+			<input type="text" name="{{'variants['.$variant->id.'][qty]'}}" value="{{old('qty')??$variant->productInventory->qty??''}}" class="form-control">
 		</div>
 	</div>
 	<div class="col-md-2">

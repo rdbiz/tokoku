@@ -254,18 +254,20 @@ class ProductController extends Controller
         //$data = $request->except('_token','category_ids','qty','width');
         $request = $request->except('_token');
         //dd($request['category_ids']);
+        //dd($request);
         $data = [];
         $data['user_id'] = Auth::user()->id;
         $data['name'] = $request['name'];
         $data['sku'] = $request['sku'];
         $data['name'] = $request['name'];
-        $data['price'] = !empty($request['price'])? $request['price']:'';
+        $data['price'] = !empty($request['price'])? (double) $request['price']: null;
         $data['weight'] = !empty($request['weight']) ? $request['weight'] : null;
         $data['height'] = !empty($request['height']) ? $request['height'] : null;
         $data['length'] = !empty($request['length']) ? $request['length'] : null;
         $data['description'] = $request['description'];
         $data['short_description'] = $request['short_description'];
         $data['status'] = $request['status'];
+        
         //dd($data['price']);
         $data2 = [];
         $data2['category_id'] = !empty($request['category_ids']) ? $request['category_ids'] : [];
@@ -287,7 +289,7 @@ class ProductController extends Controller
         else
         {
              //ProductInventory::updateOrCreate(['product_id' => $product->id], ['qty' => $request['qty']]);
-            ProductInventory::updateOrCreate(['product_id' => $product->id, 'qty'=>$request['qty']]);
+            ProductInventory::updateOrCreate(['product_id' => $product->id], ['qty'=>$request['qty']]);
         }
         return redirect()->route('products.index')->with('pesan',"Berhasil");
     }
@@ -311,7 +313,7 @@ class ProductController extends Controller
                 $product->status = $product['status'];
                 $product->save();
 
-                 ProductInventory::updateOrCreate(['product_id' => $product->id, 'qty'=>$productRequest['qty']]);        
+                 ProductInventory::updateOrCreate(['product_id' => $product->id], ['qty'=>$productRequest['qty']]);        
             }
         }
     }
