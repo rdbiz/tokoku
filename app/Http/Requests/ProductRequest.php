@@ -40,6 +40,7 @@ class ProductRequest extends FormRequest
             $sku = 'required|unique:products,sku';
             $name = 'required|unique:products,name';
             $qty = '';
+            //$category_ids = 'required';
         }
         return [
             'sku'=>$sku,
@@ -49,6 +50,7 @@ class ProductRequest extends FormRequest
             'qty'=>$qty,
             'price'=>'',
             'status'=>'required',
+            //'category_ids'=>$category_ids,
         ];
     }
 }

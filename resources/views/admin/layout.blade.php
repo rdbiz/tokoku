@@ -166,7 +166,9 @@
                       </li>
 
                       <li class="dropdown-footer">
-                        <a href="signin.html"> <i class="mdi mdi-logout"></i> Log Out </a>
+                        <a href="{{route('logout')}}"  onclick="event.preventDefault();
+                                                     document.getElementById('logout-form').submit();"><i class="mdi mdi-logout"></i> Log Out </a>
+                      <form id="logout-form" method="post" action="{{route('logout')}}" class="d-none">@csrf</form>
                       </li>
                     </ul>
                   </li>

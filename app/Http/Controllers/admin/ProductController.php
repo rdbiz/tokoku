@@ -16,9 +16,11 @@ use App\Model\AttributeOption;
 use App\Model\ProductAttributeValue;
 use App\Model\ProductInventory;
 use App\Http\Requests\ProductImageRequest;
+use App\Authorizable;
 
 class ProductController extends Controller
 {
+    use Authorizable;
     /**
      * Display a listing of the resource.
      *
@@ -170,6 +172,8 @@ class ProductController extends Controller
         // die();
         $request = $request->except('_token');
         //dd($request);
+        // return empty($request['category_ids']) ? 0 : $request['category_ids'];
+        // die();
         $data = [];
         $data['user_id'] = Auth::user()->id;
         $data['name'] = $request['name'];
@@ -185,7 +189,11 @@ class ProductController extends Controller
         $data['type'] = $request['type'];
         //$data['']
         //dd($data);
-        $data2 = !empty($request['category_ids']) ? $request['category_ids'] : [];
+        $data2['category_id'] = !empty($request['category_ids']) ? $request['category_ids'] : [];
+        // return empty($data2['category_id']) ? 1 : $data2['category_id'];
+        // die();
+
+        // $data2['product_id'] = !empty($request['id']) ? $request['id'] : [];
         //$data2['slug'] = Str::slug($request['name']);
         //$data2['category_id'] = $request['category_ids'];
         //$request['user_id'] =  Auth::user()->id;
@@ -193,7 +201,9 @@ class ProductController extends Controller
         //dd($data);
         //dd($data3);
         $product = Product::create($data);
+        if(!empty($data2['category_id'])){
         $product->category()->sync($data2);
+        }
         //die();
         if($data['type'] == 'configurable')
         {
@@ -225,7 +235,8 @@ class ProductController extends Controller
     {
         $this->data['categories'] = Category::orderBy('name','asc')->get();
         $data = Product::findOrFail($id);
-        //dd($data);
+        // $data->qty = "coba";
+        // dd($data);
         $this->data['productID'] = $data->id;
         $this->data['product'] = $data;
         //dd($data);
@@ -264,6 +275,7 @@ class ProductController extends Controller
         $data['weight'] = !empty($request['weight']) ? $request['weight'] : null;
         $data['height'] = !empty($request['height']) ? $request['height'] : null;
         $data['length'] = !empty($request['length']) ? $request['length'] : null;
+        $data['width'] = !empty($request['width']) ? $request['width'] : null;
         $data['description'] = $request['description'];
         $data['short_description'] = $request['short_description'];
         $data['status'] = $request['status'];
@@ -279,7 +291,8 @@ class ProductController extends Controller
         $product = Product::findOrFail($id);
         //dd($request['variants']);
         $product->update($data);
-        $product->category()->sync($data2);
+        if(!empty($data2['category_id'])){
+        $product->category()->sync($data2);}
 
         if($product->type == 'configurable')
         {

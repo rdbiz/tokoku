@@ -7,7 +7,9 @@
 			<div class="card card-default">
 				<div class="card-header card-header-border-bottom d-flex align-content-center justify-content-between">
 					<h2>Basic Table</h2>
+					@can('add_products')
 					<a href="{{route('products.create')}}" class="btn btn-primary">Add products</a>
+					@endcan
 				</div>
 				<div class="card-body">
 					@if(session()->has('pesan'))
@@ -36,11 +38,13 @@
 								<td>{{$product->getStatus()}}</td>
 								<td class="text-center">
 									<a href="{{route('products.edit',['product'=>$product->id])}}" class="btn btn-sm btn-info">Update</a>
+									@can('delete_products')
 									<form action="{{route('products.destroy',['product'=>$product->id])}}" method="post" style="display: inline;" onclick="confirm('Are you sure want to delete?');">
 										@method('DELETE')
 										@csrf
 										<button type="submit" class="btn btn-sm btn-danger">Delete</button>
 									</form>
+									@endcan
 								</td>
 							</tr>
 							@empty

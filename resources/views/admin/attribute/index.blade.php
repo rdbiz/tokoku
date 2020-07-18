@@ -8,7 +8,9 @@
 					<div class="card card-default">
 						<div class="card-header card-header-border-bottom d-flex align-content-center justify-content-between">
 							<h2>Attribute</h2>
+							@can('add_attributes')
 							<a href="{{route('attributes.create')}}" class="btn btn-primary">Add Attribute</a>
+							@endcan
 						</div>
 						@if(session()->has('pesan'))
 							<div class="alert alert-success">
@@ -34,13 +36,19 @@
 										<td>{{$attribute->name}}</td>
 										<td>{{$attribute->type}}</td>
 										<td class="text-center">
+											@can('edit_attributes')
 											<a href="{{route('attributes.edit',['attribute'=>$attribute->id])}}" class="btn btn-sm btn-info">Update</a>
+											@endcan
+											@can('add_attributes')
 											<a href="{{url('/admin/attributes/'.$attribute->id.'/options')}}" class="btn  btn-sm btn-warning">Option</a>
+											@endcan
+											@can('delete_attributes')
 											<form action="{{route('attributes.destroy',['attribute'=>$attribute->id])}}" method="POST" class="d-inline" onclick="confirm('Are you sure want to delete this data?');">
 												@method('DELETE')
 												@csrf
 												<button class="btn btn-sm btn-danger" type="submit">Delete</button>
 											</form>
+											@endcan
 										</td>
 									</tr>
 									@empty

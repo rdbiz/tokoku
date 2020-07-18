@@ -31,7 +31,7 @@ class AddColumnToAttributesTable extends Migration
     public function down()
     {
         Schema::table('attributes', function (Blueprint $table) {
-            $tabel->dropColumn('type');
+            $table->dropColumn('type');
             $table->dropColumn('validation');
             $table->dropColumn('is_required');
             $table->dropColumn('is_unique');

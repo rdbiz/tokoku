@@ -1,6 +1,9 @@
 <?php
 
 use Illuminate\Database\Seeder;
+use App\Model\Permission;
+use App\Model\Role;
+use App\Model\User;
 
 class DatabaseSeeder extends Seeder
 {
@@ -71,7 +74,7 @@ class DatabaseSeeder extends Seeder
 	        if( $role->name == 'Admin' ) {
 	            $this->command->info('Here is your admin details to login:');
 	            $this->command->warn($user->email);
-	            $this->command->warn('Password is "secret"');
+	            $this->command->warn('Password is "password"');
 	        }
 	    }
 

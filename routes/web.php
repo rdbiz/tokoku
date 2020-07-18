@@ -32,9 +32,9 @@ Route::group([
 	Route::delete('/products/{product}/delete','ProductController@imageDelete');
 	//Route::get('/products/{product}/delete','ProductController@imageDelete');
 	Route::resource('/attributes','AttributeController');
-	Route::get('/attributes/{attributeId}/options','AttributeController@option');
+	Route::get('/attributes/{attributeId}/options','AttributeController@option')->name('attributes.options');
 	Route::post('/attributes/{attributeId}/storeOptions','AttributeController@storeOption');
-	Route::get('/attributes/{attributeId}/editOptions','AttributeController@editOption');
+	Route::get('/attributes/{attributeId}/editOptions','AttributeController@editOption')->name('attributes.edit_option');
 	Route::patch('/attributes/{attributeId}/updateOptions','AttributeController@updateOption');
 	Route::delete('/attributes/{attributeId}/deleteOptions','AttributeController@deleteOption');
 });
