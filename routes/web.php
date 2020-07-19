@@ -40,3 +40,6 @@ Route::group([
 	Route::resource('/users','UserController');
 	Route::resource('/roles','RoleController');
 });
+// Route::get('/admin/users/{user}/edit','admin\UserController@edit')->middleware('auth')->middleware('can:update,user');
+// Route::patch('/admin/users/{user}','admin\UserController@update')->middleware('auth')->middleware('can:update,user');
+// Route::delete('/admin/users/{user}','admin\UserController@destroy')->middleware('auth')->middleware('can:delete,user');

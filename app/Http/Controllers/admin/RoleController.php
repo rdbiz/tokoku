@@ -46,7 +46,11 @@ class RoleController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $validateData = $request->validate([
+            'name'=>'required|unique:roles',
+        ]);
+        Role::create($validateData);
+        return redirect()->route('roles.index')->with('pesan','New role added');
     }
 
     /**
