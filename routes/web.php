@@ -37,4 +37,6 @@ Route::group([
 	Route::get('/attributes/{attributeId}/editOptions','AttributeController@editOption')->name('attributes.edit_option');
 	Route::patch('/attributes/{attributeId}/updateOptions','AttributeController@updateOption');
 	Route::delete('/attributes/{attributeId}/deleteOptions','AttributeController@deleteOption');
+	Route::resource('/users','UserController');
+	Route::resource('/roles','RoleController');
 });

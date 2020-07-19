@@ -1,12 +1,18 @@
 <?php
 
-namespace App\Http\Controllers\admin;
+namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
+use App\model\Role;
+use App\model\Permission;
+
+use App\Authorizable;
 
 class RoleController extends Controller
 {
+    use Authorizable;
     /**
      * Display a listing of the resource.
      *
@@ -14,7 +20,12 @@ class RoleController extends Controller
      */
     public function index()
     {
-        //
+        $roles = Role::all();
+        $permissions = Permission::all();
+        // $coba = compact('role','permission');
+        // dd($coba);
+
+        return view('admin.roles.index',compact('roles','permissions'));
     }
 
     /**
@@ -67,9 +78,19 @@ class RoleController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, $id)
+    public function update(Request $request, Role $role)
     {
-        //
+        if($role->name == 'Admin')
+        {
+            $role->syncPermissions(Permission::all());
+
+            return redirect('/admin/roles')->with('pesan',"success $role->name permission has been update");
+        }
+
+        $permission = $request->get('permissions',[]);
+        $role->syncPermissions($permission);
+
+        return redirect('/admin/roles')->with('pesan',"success $role->name permission has been update");
     }
 
     /**
