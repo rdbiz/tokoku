@@ -18,6 +18,10 @@ use Illuminate\Support\Facades\Route;
 // });
 
 Route::get('/','HomeController@index');
+Route::get('/shop',function()
+{
+	return view('themes.ezone.shop');
+});
 
 Auth::routes();
 
