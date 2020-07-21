@@ -32,14 +32,14 @@
 										<td>{{$loop->iteration}}</td>
 										<td>{{$option->name}}</td>
 										<td>
-											@can('edit_attributes')
+											{{--@can('edit_attributes')--}}
 											<a href="{{url('/admin/attributes/'.$option->id.'/editOptions')}}" class="btn btn-sm btn-info">Edit</a>
-											@endcan
-											@can('delete_attributes')
+											{{--@endcan--}}
+											{{--@can('delete_attributes')--}}
 											<form action="{{url('/admin/attributes/'.$option->id.'/deleteOptions')}}" method="POST" class="d-inline">@method('DELETE') @csrf 
 												<button type="submit" class="btn btn-sm btn-danger" onclick="confirm('Are you sure want to delete this data?');">Hapus</button>
 											</form>
-											@endcan
+											{{--@endcan--}}
 										</td>
 									</tr>
 								@endforeach

@@ -112,7 +112,7 @@ class ProductController extends Controller
         //dd($variantAttributes);
 
         $variants = $this->generateAttributeCombinations($variantAttributes);
-        //dd($variant);
+        //dd($variants);
         //dd($product->id);
 
         if($variants)
@@ -128,7 +128,7 @@ class ProductController extends Controller
                 ];
                 //dd($variantParams);
 
-                //$variantParams['slug'] = Str::slug($variantParams['name']);
+                $variantParams['slug'] = Str::slug($variantParams['name']);
                 //$variantParams['price'] = !empty($request['price']) ? $request['price'] : [];
                 
                 $newProductVariant = Product::create($variantParams);
@@ -150,11 +150,10 @@ class ProductController extends Controller
             $attributeValueParams = [
                 'product_id'=>$product->id,
                 'attribute_id'=>$attributeOption->attribute_id,
-                'text_value'=>$attributeOption->name
+                'text_value'=>$attributeOption->name,
             ];
-        }
-
         ProductAttributeValue::create($attributeValueParams);
+        }
     }
 
     /**
@@ -177,6 +176,7 @@ class ProductController extends Controller
         $data = [];
         $data['user_id'] = Auth::user()->id;
         $data['name'] = $request['name'];
+        $data['slug'] = Str::slug($request['name']);
         $data['sku'] = $request['sku'];
         $data['name'] = $request['name'];
         //$data['price'] = $request['price'];
@@ -271,6 +271,7 @@ class ProductController extends Controller
         $data['name'] = $request['name'];
         $data['sku'] = $request['sku'];
         $data['name'] = $request['name'];
+        $data['slug'] = Str::slug($request['name']);
         $data['price'] = !empty($request['price'])? (double) $request['price']: null;
         $data['weight'] = !empty($request['weight']) ? $request['weight'] : null;
         $data['height'] = !empty($request['height']) ? $request['height'] : null;
@@ -319,8 +320,10 @@ class ProductController extends Controller
                 $dataRequest['id'] = $productRequest['id'];
                 $dataRequest['sku'] = $productRequest['sku'];
                 $dataRequest['name'] = $productRequest['name'];
+                $dataRequest['slug'] = $productRequest['name'];
                 $dataRequest['price'] = $productRequest['price'];
                 $dataRequest['weight'] = $productRequest['weight'];
+                //$dataRequest['status'] = $productRequest['status'];
                 $product->update($dataRequest);
 
                 $product->status = $product['status'];
@@ -388,9 +391,10 @@ class ProductController extends Controller
         $data['path'] = $namaFile;
         $product = Product::findOrFail($id);
         $product->productImage()->create($data);
-        return "berhasil";
-        //dump($request);
-        die();
+        // return "berhasil";
+        // dump($request);
+        // die();
+        return redirect('/admin/products/'.$product->id.'/image')->with('pesan',"Image added");
     }
 
     public function imageDelete($id)

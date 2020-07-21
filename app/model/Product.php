@@ -32,7 +32,7 @@ class Product extends Model
     //Membuat relasi pada tabel Product itu sendiri dengan field parent_id sebagai penghubung nya
     public function variants()
     {
-        return $this->hasMany(Product::class,'parent_id');
+        return $this->hasMany(Product::class,'parent_id')->orderBy('price','asc');
     }
 
     public function parent()
@@ -68,5 +68,17 @@ class Product extends Model
             'simple'=>'Simple',
             'configurable'=>'Configurable'
         ];
+    }
+
+    public function scopeActive($query)
+    {
+        return $query->where('status',1)
+                ->where('parent_id',null)
+                ->orderBy('created_at','desc');
+    }
+
+    public function price_label()
+    {
+        return ($this->variants->count() > 0) ? $this->variants->first()->price : $this->price; 
     }
 }

@@ -37,7 +37,7 @@
                                     <li><a href="contact.html">contact</a></li>
                                 </ul>
                             </li>
-                            <li><a href="{{url('/shop')}}">shop</a>
+                            <li><a href="{{url('/product')}}">shop</a>
                                 {{--<div class="category-menu-dropdown shop-menu">
                                     <div class="category-dropdown-style category-common2 mb-30">
                                         <h4 class="categories-subtitle"> shop layout</h4>

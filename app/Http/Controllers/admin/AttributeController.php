@@ -8,10 +8,10 @@ use App\Http\Requests\AttributesRequest;
 use App\Http\Requests\AttributeOptionRequest;
 use App\Model\Attribute;
 use App\Model\AttributeOption;
-use App\Authorizable;
+// use App\Authorizable;
 class AttributeController extends Controller
 {
-	use Authorizable;
+	// use Authorizable;
     public function __construct()
     {
     	$this->data['type'] = Attribute::types();
