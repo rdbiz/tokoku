@@ -17,14 +17,25 @@
 			<div class="row">
 				<div class="col-md-12 col-lg-7 col-12">
 					<div class="product-details-img-content">
-						<div class="product-details-tab mr-70">
+						<div class="product-details-tab mr-35 product-details-tab2">
+							<div class="product-details-small nav mr-10 product-details-2" role=tablist>
+									<?php $i=1; ?>
+									@forelse($product->productImage as $image)
+                                    <a class="{{($i == 1) ? 'active' : '' }} mb-10" href="#pro-details{{$i}}" data-toggle="tab" role="tab" aria-selected="true">
+                                        <img src="{{asset('theme/ezone/assets/img/product-details/s5.jpg')}}" alt="">
+                                    </a>
+                                    <?php $i++; ?>
+                                    @empty
+                                    No image found !
+                                    @endforelse  
+                            </div>
 							<div class="product-details-large tab-content">
 								@php
 									$i = 1
 								@endphp
 								@forelse ($product->productImage as $image)
-									<div class="tab-pane fade {{ ($i == 1) ? 'active show' : '' }}" id="pro-details{{ $i}}" role="tabpanel">
-										<img src="{{ asset('storage/product/'.$image->path) }}" alt="{{ $product->name }}">
+									<div class="tab-pane fade {{ ($i == 1) ? 'active show' : '' }}" id="pro-details{{$i}}" role="tabpanel">
+										<img src="{{ asset('storage/product/'.$image->path) }}" alt="{{ $product->name }}" width="500px" height="654px">
 									</div>
 									@php
 										$i++
@@ -33,12 +44,12 @@
 									No image found!
 								@endforelse
 							</div>
-							<div class="product-details-small nav mt-12" role=tablist>
+							{{--<div class="product-details-small nav mt-12" role=tablist>
 								@php
 									$i = 1
 								@endphp
 								@forelse ($product->productImage as $image)
-									<a class="{{ ($i == 1) ? 'active' : '' }} mr-12" href="#pro-details{{ $i }}" data-toggle="tab" role="tab" aria-selected="true">
+									<a class="{{ ($i == 1) ? 'active' : '' }} mr-12" href="#pro-details{{$i}}" data-toggle="tab" role="tab" aria-selected="true">
 										<img src="{{ asset('theme/ezone/assets/img/product-details/s1.jpg') }}" alt="">
 									</a>
 									@php
@@ -47,7 +58,7 @@
 								@empty
 									No image found!
 								@endforelse
-							</div>
+							</div>--}}
 						</div>
 					</div>
 				</div>

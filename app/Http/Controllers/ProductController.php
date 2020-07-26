@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 use App\Model\Product;
 use App\Model\ProductAttributeValue;
 class ProductController extends Controller
@@ -12,9 +13,18 @@ class ProductController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index()
+    public function index(Request $request)
     {
-        $this->data['products'] = Product::active()->paginate(9);
+        $products = Product::active();
+        if(!empty($request->q))
+        {
+            $q = str_replace('-',' ',Str::slug($request->q));
+            $products = $products->whereRaw('MATCH(name, slug, short_description, description) AGAINST (? IN NATURAL LANGUAGE MODE)',[$q]);
+
+            $this->data['q'] = $q;
+        }
+
+        $this->data['products'] = $products->paginate(9);
 
         return $this->load_theme('products.index',$this->data);
     }
