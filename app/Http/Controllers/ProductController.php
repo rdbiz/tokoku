@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Model\Product;
 use App\Model\ProductAttributeValue;
+use App\Model\Category;
 class ProductController extends Controller
 {
     /**
@@ -12,6 +13,11 @@ class ProductController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
+    public function __construct()
+    {
+        $this->data['categories'] = Category::parentCategories()->orderBy('name','asc')->get();
+    }
+
     public function index()
     {
         $this->data['products'] = Product::active()->paginate(9);

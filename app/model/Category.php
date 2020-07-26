@@ -23,4 +23,9 @@ class Category extends Model
     {
     	return $this->belongsToMany(Product::class,'product_categories');
     }
+
+    public static function scopeParentCategories($query)
+    {
+        return $query->where('parent_id',0);
+    }
 }
