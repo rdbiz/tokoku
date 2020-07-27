@@ -1,7 +1,7 @@
 <div class="popular-product-area wrapper-padding-3 pt-115 pb-115">
             <div class="container-fluid">
                 <div class="section-title-6 text-center mb-50">
-                    <h2>Popular Product</h2>
+                    <h2>Product Paling Laris</h2>
                     <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text</p>
                 </div>
                 <div class="product-style">
@@ -9,7 +9,7 @@
                         <div class="product-wrapper">
                             <div class="product-img">
                                 <a href="#">
-                                    <img src="{{asset('/theme/ezone/assets/img/product/furniture/1.jpg')}}" alt="">
+                                    <img src="{{asset('/theme/ezone/assets/img/product/furniture/ciangi-black-1.png')}}" alt="">
                                 </a>
                                 <div class="product-action">
                                     <a class="animate-left" title="Wishlist" href="#">
@@ -24,14 +24,14 @@
                                 </div>
                             </div>
                             <div class="funiture-product-content text-center">
-                                <h4><a href="product-details.html">Sofa Chaise Sleeper</a></h4>
+                                <h4><a href="product-details.html">Ciangi V2 LS Black</a></h4>
                                 <span>$90.00</span>
                             </div>
                         </div>
                         <div class="product-wrapper">
                             <div class="product-img">
                                 <a href="#">
-                                    <img src="{{asset('/theme/ezone/assets/img/product/furniture/2.jpg')}}" alt="">
+                                    <img src="{{asset('/theme/ezone/assets/img/product/furniture/chino-cream-1.png')}}" alt="">
                                 </a>
                                 <div class="product-action">
                                     <a class="animate-left" title="Wishlist" href="#">
@@ -46,14 +46,14 @@
                                 </div>
                             </div>
                             <div class="funiture-product-content text-center">
-                                <h4><a href="product-details.html">Darcy Sofa</a></h4>
+                                <h4><a href="product-details.html">Chino V3 LP Cream</a></h4>
                                 <span>$90.00</span>
                             </div>
                         </div>
                         <div class="product-wrapper">
                             <div class="product-img">
                                 <a href="#">
-                                    <img src="{{asset('/theme/ezone/assets/img/product/furniture/3.jpg')}}" alt="">
+                                    <img src="{{asset('/theme/ezone/assets/img/product/furniture/chino-black-1.png')}}" alt="">
                                 </a>
                                 <div class="product-action">
                                     <a class="animate-left" title="Wishlist" href="#">
@@ -68,14 +68,14 @@
                                 </div>
                             </div>
                             <div class="funiture-product-content text-center">
-                                <h4><a href="product-details.html">Bladen Sofa</a></h4>
+                                <h4><a href="product-details.html">Chino V3 LP Black</a></h4>
                                 <span>$90.00</span>
                             </div>
                         </div>
                         <div class="product-wrapper">
                             <div class="product-img">
                                 <a href="#">
-                                    <img src="{{asset('/theme/ezone/assets/img/product/furniture/4.jpg')}}" alt="">
+                                    <img src="{{asset('/theme/ezone/assets/img/product/furniture/canva-sneakers-black-white-1.png')}}" alt="">
                                 </a>
                                 <div class="product-action">
                                     <a class="animate-left" title="Wishlist" href="#">
@@ -90,7 +90,7 @@
                                 </div>
                             </div>
                             <div class="funiture-product-content text-center">
-                                <h4><a href="product-details.html">Ardenboro Sofa</a></h4>
+                                <h4><a href="product-details.html">Canva Sneaker Black And White</a></h4>
                                 <span>$90.00</span>
                             </div>
                         </div>

@@ -1,6 +1,6 @@
 <div class="slider-area">
             <div class="slider-active owl-carousel">
-                <div class="single-slider-4 slider-height-6 bg-img" style="background-image: url({{asset('/theme/ezone/assets/img/slider/9.jpg')}})">
+                <div class="single-slider-4" style="background-image: url({{asset('/theme/ezone/assets/img/slider/Homepage.png')}}); background-size: cover; height: 520px;">
                     <div class="container">
                         <div class="row">
                             <div class="ml-auto col-lg-6">
@@ -13,7 +13,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="single-slider-4 slider-height-6 bg-img" style="background-image: url({{asset('/theme/ezone/assets/img/slider/19.jpg')}})">
+                {{--<div class="single-slider-4 slider-height-6 bg-img" style="background-image: url({{asset('/theme/ezone/assets/img/slider/19.jpg')}})">
                     <div class="container">
                         <div class="row">
                             <div class="ml-auto col-lg-6">
@@ -25,6 +25,6 @@
                             </div>
                         </div>
                     </div>
-                </div>
+                </div>--}}
             </div>
         </div>
