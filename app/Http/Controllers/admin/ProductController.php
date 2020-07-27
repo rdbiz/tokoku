@@ -148,6 +148,7 @@ class ProductController extends Controller
             $attributeOption = AttributeOption::find($attributeOptionID);
 
             $attributeValueParams = [
+                'parent_product_id'=>$product->parent_id,
                 'product_id'=>$product->id,
                 'attribute_id'=>$attributeOption->attribute_id,
                 'text_value'=>$attributeOption->name,

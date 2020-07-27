@@ -7,6 +7,7 @@ use Illuminate\Support\Str;
 use App\Model\Product;
 use App\Model\ProductAttributeValue;
 use App\Model\Category;
+use App\Model\AttributeOption;
 class ProductController extends Controller
 {
     /**
@@ -17,6 +18,25 @@ class ProductController extends Controller
     public function __construct()
     {
         $this->data['categories'] = Category::parentCategories()->orderBy('name','asc')->get();
+
+        $this->data['minPrice'] = Product::min('price');
+        $this->data['maxPrice'] = Product::max('price');
+        $this->data['colors'] = AttributeOption::whereHas('attribute',function($query){
+            $query->where('code','color')->where('is_filterable',1);
+        })->orderBy('name','asc')->get();
+        $this->data['sizes'] = AttributeOption::whereHas('attribute',function($query){
+            $query->where('code','size')->where('is_filterable',1);
+        })->orderBy('name','asc')->get();
+
+        $this->data['sorts'] = [
+            url('/product')=>'Default',
+            url('/product?sort=price-asc')=>'Price - Low to High',
+            url('/product?sort=price-desc')=>'Price - High to Low',
+            url('/product?sort=created_at-desc')=>'Newest to Oldest',
+            url('/product?sort=created_at-asc')=>'Oldest to Newest'
+        ];
+
+        $this->data['selectedSort'] = url('/product');
     }
 
     public function index(Request $request)
@@ -28,6 +48,72 @@ class ProductController extends Controller
             $products = $products->whereRaw('MATCH(name, slug, short_description, description) AGAINST (? IN NATURAL LANGUAGE MODE)',[$q]);
 
             $this->data['q'] = $q;
+        }
+
+        if($request->get('category'))
+        {
+            $category = Category::where('slug',$request->get('category'))->firstOrFail();
+            $childIds = Category::childIds($category->id);
+            //dd($childIds);
+            $categoryIds = array_merge([$category->id],$childIds);
+            // $products = $products->whereHas('category',function($query) use($category){
+            //     $query->where('category_id',$category->id);
+            $products = $products->whereHas('category',function($query) use($categoryIds)
+            {
+                $query->whereIn('categories.id',$categoryIds);
+            });
+        }
+
+        // $lowPrice = null;
+        // $highPrice = null;
+
+        if($request->get('price'))
+        {
+            $prices = explode('-',$request->get('price'));
+
+            $lowPrice = !empty($prices[0]) ? (float)$prices[0] : $this->data['minPrice'];
+            $highPrice = !empty($prices[1]) ? (float)$prices[1] : $this->data['maxPrice'];
+
+            if($lowPrice && $highPrice)
+            {
+                $products = $products->where('price','>=',$lowPrice)
+                            ->where('price','<=',$highPrice)
+                            ->orWhereHas('variants',function($query) use($lowPrice,$highPrice)
+                            {
+                                $query->where('price','>=',$lowPrice)
+                                ->where('price','<=',$highPrice);
+                            });
+
+
+                $this->data['minPrice'] = $lowPrice;
+                $this->data['highPrice'] = $highPrice;
+            }
+        }
+
+        if($request->get('option'))
+        {
+            $attributeOption = AttributeOption::where('id',$request->get('option'))->first();
+            $products = $products->whereHas('ProductAttributeValues',function($query) use($attributeOption){
+                $query->where('attribute_id',$attributeOption->attribute_id)
+                ->where('text_value',$attributeOption->name);
+            });
+        }
+
+        if ($sort = preg_replace('/\s+/','',$request->get('sort'))) 
+        {
+            $availableSorts = ['price','created_at'];
+            $availableOrder = ['asc','desc'];
+            $sortAndOrder = explode('-',$sort);
+
+            $sortBy = strtolower($sortAndOrder[0]);
+            $orderBy = strtolower($sortAndOrder[1]);
+
+            if(in_array($sortBy, $availableSorts) && in_array($orderBy, $availableOrder))
+            {
+                $products = $products->orderBy($sortBy,$orderBy);
+            }
+
+            $this->data['selectedSort'] = url('/product?sort='.$sort);
         }
 
         $this->data['products'] = $products->paginate(9);

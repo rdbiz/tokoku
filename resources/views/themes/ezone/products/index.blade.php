@@ -14,13 +14,19 @@
                                             <p><span>23</span> Product Found of <span>50</span></p>
                                         </div>
                                         <div class="shop-selector">
+                                            
                                             <label>Sort By : </label>
-                                            <select name="select">
+                                            {{Form::select('sort',$sorts,$selectedSort,array('onChange'=>'this.options[this.selectedIndex].value && (window.location = this.options[this.selectedIndex].value);'))}}
+                                            {{-- <select name="sort">
+                                                 @foreach($sorts as $url=>$sort)
+                                                <option value="{{$sort}}" {{$selectedSort}}></option>
+                                                @endforeach 
                                                 <option value="">Default</option>
                                                 <option value="">A to Z</option>
                                                 <option value=""> Z to A</option>
                                                 <option value="">In stock</option>
-                                            </select>
+                                            </select> --}}
+                                            
                                         </div>
                                     </div>
                                     <div class="shop-filter-tab">

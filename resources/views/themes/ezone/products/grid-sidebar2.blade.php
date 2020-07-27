@@ -2,7 +2,7 @@
     <div class="product-wrapper mb-30 single-product-list product-list-right-pr mb-60">
         <div class="product-img list-img-width">
             <a href="#">
-            @if($product->productImage->first()->path)
+            @if($product->productImage->first())
             <img src="{{('/storage/product/'.$product->productImage->first()->path)}}" alt="{{$product->name}}">
             @else
             <img src="assets/img/product/fashion-colorful/1.jpg" alt="">

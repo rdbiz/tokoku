@@ -20,7 +20,7 @@ class Product extends Model
 
     public function productImage()
     {
-        return $this->hasMany(ProductImage::class);
+        return $this->hasMany(ProductImage::class)->orderBy('id','desc');
     }
 
     //Menghubungkan table Product dengan product_inventories relasi secara one to one
@@ -43,7 +43,7 @@ class Product extends Model
     //Membuat relasi antara tabel product dan product_attribute_values secara one to many
     public function productAttributeValues()
     {
-        return $this->hasMany(ProductAttributeValue::class);
+        return $this->hasMany(ProductAttributeValue::class,'parent_product_id');
     }
 
     public static function status()
@@ -72,9 +72,11 @@ class Product extends Model
 
     public function scopeActive($query)
     {
+        // return $query->where('status',1)
+        //         ->where('parent_id',null)
+        //         ->orderBy('created_at','desc');
         return $query->where('status',1)
-                ->where('parent_id',null)
-                ->orderBy('created_at','desc');
+                ->where('parent_id',null);
     }
 
     public function price_label()
