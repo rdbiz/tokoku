@@ -42,6 +42,22 @@ class ProductController extends Controller
     public function index(Request $request)
     {
         $products = Product::active();
+        
+        $products = $this->searchProducts($products, $request);
+
+        // $lowPrice = null;
+        // $highPrice = null;
+        $products = $this->filterProductsByPriceRange($products, $request);
+        $products = $this->filterProductsByAttribute($products, $request);
+        $products = $this->sortProducts($products, $request);
+
+        $this->data['products'] = $products->paginate(9);
+
+        return $this->load_theme('products.index',$this->data);
+    }
+
+    private function searchProducts($products, $request)
+    {
         if(!empty($request->q))
         {
             $q = str_replace('-',' ',Str::slug($request->q));
@@ -64,9 +80,11 @@ class ProductController extends Controller
             });
         }
 
-        // $lowPrice = null;
-        // $highPrice = null;
+        return $products;
+    }
 
+    private function filterProductsByPriceRange($products, $request)
+    {
         if($request->get('price'))
         {
             $prices = explode('-',$request->get('price'));
@@ -90,6 +108,11 @@ class ProductController extends Controller
             }
         }
 
+        return $products;
+    }
+
+    private function filterProductsByAttribute($products,$request)
+    {
         if($request->get('option'))
         {
             $attributeOption = AttributeOption::where('id',$request->get('option'))->first();
@@ -99,6 +122,11 @@ class ProductController extends Controller
             });
         }
 
+        return $products;
+    }
+
+    private function sortProducts($products, $request)
+    {
         if ($sort = preg_replace('/\s+/','',$request->get('sort'))) 
         {
             $availableSorts = ['price','created_at'];
@@ -116,9 +144,7 @@ class ProductController extends Controller
             $this->data['selectedSort'] = url('/product?sort='.$sort);
         }
 
-        $this->data['products'] = $products->paginate(9);
-
-        return $this->load_theme('products.index',$this->data);
+        return $products;
     }
 
     /**

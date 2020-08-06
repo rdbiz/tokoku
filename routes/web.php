@@ -25,6 +25,11 @@ Route::get('/','HomeController@index');
 Route::get('/product','ProductController@index');
 Route::get('/product/{slug}','ProductController@show');
 
+Route::get('/carts','CartController@index');
+Route::get('/carts/remove/{cart}','CartController@destroy');
+Route::post('/carts','CartController@store');
+Route::post('/carts/update/{cart}','CartController@update');
+
 Auth::routes();
 
 Route::get('/home', 'HomeController@index')->name('home');
