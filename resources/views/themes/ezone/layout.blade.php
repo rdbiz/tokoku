@@ -55,5 +55,10 @@
         <script src="{{asset('/theme/ezone/assets/js/owl.carousel.min.js')}}"></script>
         <script src="{{asset('/theme/ezone/assets/js/plugins.js')}}"></script>
         <script src="{{asset('/theme/ezone/assets/js/main.js')}}"></script>
+        <script type="text/javascript">
+            $(".delete").on("click",function(){
+                return confirm("Do you want to remove this ?");
+            });
+        </script>
     </body>
 </html>

@@ -28,7 +28,7 @@ Route::get('/product/{slug}','ProductController@show');
 Route::get('/carts','CartController@index');
 Route::get('/carts/remove/{cart}','CartController@destroy');
 Route::post('/carts','CartController@store');
-Route::post('/carts/update/{cart}','CartController@update');
+Route::post('/carts/update','CartController@update');
 
 Auth::routes();
 

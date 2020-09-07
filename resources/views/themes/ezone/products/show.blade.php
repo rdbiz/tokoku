@@ -82,8 +82,9 @@
 						</div>
 						<p>{{ $product->short_description }}</p>
 						{{--<form method="post" action="{{url('/carts')}}">--}}
-						@csrf
+						{{-- @csrf --}}
 						{!! Form::open(['url' => 'carts']) !!}
+						{{Form::hidden('product_id',$product->id)}}
 							@if ($product->type == 'configurable')
 								<div class="quick-view-select">
 									<div class="select-option-part">
@@ -102,7 +103,8 @@
 
 							<div class="quickview-plus-minus">
 								<div class="cart-plus-minus">
-									{!! Form::text('qty', 1, ['class' => 'cart-plus-minus-box', 'placeholder' => 'qty']) !!}
+									<input type="number" name="qty" class="cart-plus-minus-box" placeholder="qty" value="1" min="1" style="-moz-appearance:textfield;">
+									{{-- {!! Form::number('qty', 1, ['class' => 'cart-plus-minus-box', 'placeholder' => 'qty','min'=>1]) !!} --}}
 								</div>
 								<div class="quickview-btn-cart">
 									<button type="submit" class="submit contact-btn btn-hover">add to cart</button>
