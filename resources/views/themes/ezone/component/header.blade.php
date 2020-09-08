@@ -29,7 +29,7 @@
                                 <ul class="single-dropdown">
                                     <li><a href="about-us.html">about us</a></li>
                                     <li><a href="menu-list.html">menu list</a></li>
-                                    <li><a href="login.html">login</a></li>
+                                    <li><a href="{{route('login')}}">login</a></li>
                                     <li><a href="register.html">register</a></li>
                                     <li><a href="cart.html">cart page</a></li>
                                     <li><a href="checkout.html">checkout</a></li>
