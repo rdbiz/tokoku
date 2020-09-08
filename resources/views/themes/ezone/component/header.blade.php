@@ -164,7 +164,7 @@
             <div class="furniture-bottom-wrapper">
                 <div class="furniture-login">
                     <ul>
-                        <li>Get Access: <a href="login.html">Login </a></li>
+                        <li>Get Access: <a href="{{route('login')}}">Login </a></li>
                         <li><a href="register.html">Reg </a></li>
                     </ul>
                 </div>
