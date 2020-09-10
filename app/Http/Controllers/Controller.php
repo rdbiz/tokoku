@@ -24,6 +24,7 @@ class Controller extends BaseController
     public function __construct()
     {
     	$this->rajaOngkirApiKey = env('RAJAONGKIR_API_KEY');
+    	$this->rajaOngkirPackage = env('RAJAONGKIR_PACKAGE');
     	$this->rajaOngkirBaseUrl = env('RAJAONGKIR_BASE_URL');
     	$this->rajaOngkirOrigin = env('RAJAONGKIR_ORIGIN');
     }
@@ -33,38 +34,62 @@ class Controller extends BaseController
     	return view('themes/'.env('APP_THEME').'/'.$view,$data);
     }
 
-    protected function rajaOngkirRequest($resource, $params=[], $method='GET')
+    protected function rajaOngkirRequest($resource, $params= [], $method = 'GET')
     {
+    	/**
     	$client = new \GuzzleHttp\Client();
 
-    	$headers = ['key'=>$this->rajaOngkirApiKey];
-    	$requestParams = [
-    		'header' => $headers
-    	];
+		$headers = ['key' => $this->rajaOngkirApiKey];
+		$requestParams = [
+			'headers' => $headers,
+		];
 
-    	$url = $this->rajaOngkirBaseUrl . $resource;
-    	if($params && $method == 'POST')
-    	{
-    		$requestParams['form_params'] = $params;
-    	}
-    	elseif ($params && $method == 'GET') 
-    	{
-    		$query = is_array($params) ? '?'.http_build_query($params) : '';
-    		$url = $this->rajaOngkirBaseUrl . $resource . $query;
-    	}
+		$url = $this->rajaOngkirBaseUrl .'/'. $resource;
+		//dd($url);
+		// $query = is_array($params) ? '?'.http_build_query($params) : '';
+		// $url = $this->rajaOngkirBaseUrl . $resource . $query;
+		// dd($url);
+		if ($params && $method == 'POST') {
+			$requestParams['form_params'] = $params;
+		} else if ($params && $method == 'GET') {
+			$query = is_array($params) ? '?'.http_build_query($params) : '';
+			$url = $this->rajaOngkirBaseUrl . $resource . $query;
+		}
+		//dd($query);
+		$response = $client->request($method, $url, $requestParams);
+		// dd($response);
+		return json_decode($response->getBody(), true);
+		**/
+    	$client = new \GuzzleHttp\Client();
 
-    	$response = $client->request($method, $url. $requestParams);
+		$headers = ['key' => $this->rajaOngkirApiKey];
+		$requestParams = [
+			'headers' => $headers,
+		];
 
-    	return json_decode($response->getBody(), TRUE); 
+		$url = $this->rajaOngkirBaseUrl .'/'. $resource;
+
+		if ($params && $method == 'POST') {
+			$requestParams['form_params'] = $params;
+		} else if ($params && $method == 'GET') {
+			$query = is_array($params) ? '?'.http_build_query($params) : '';
+			$url = $this->rajaOngkirBaseUrl . $resource . $query;
+		}
+		
+		$response = $client->request($method, $url, $requestParams);
+		
+		return json_decode($response->getBody(), true);
     }
 
     protected function getProvinces()
     {
     	$provinceFile = 'provinces.txt';
     	$provinceFilePath = $this->uploadsFolder.'files/'.$provinceFile;
+    	//dd($provinceFilePath);
 
     	$isExistProvinceJson = \Storage::disk('local')->exists($provinceFilePath);
-
+    	//dd($isExistProvinceJson);
+    	
     	if(!$isExistProvinceJson)
     	{
     		$response = $this->rajaOngkirRequest('province');

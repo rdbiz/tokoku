@@ -7,6 +7,10 @@ use Cart;
 
 class OrderController extends Controller
 {
+    public function __construct()
+    {
+        parent::__construct();
+    }
     public function checkout()
     {
     	if(Cart::isEmpty())
@@ -19,8 +23,9 @@ class OrderController extends Controller
     	$this->data['totalWeight'] = $this->getTotalWeight() / 1000;
         $this->data['provinces'] = $this->getProvinces();
         var_dump($this->data['provinces']);
-        die();
-    	return $this->load_theme('orders.checkout',$data);
+        // var_dump('jancok');
+        // die();
+    	return $this->load_theme('orders.checkout',$this->data);
     }
 
     private function getTotalWeight()
@@ -32,11 +37,11 @@ class OrderController extends Controller
 
     	$totalWeight = 0;
     	$items = Cart::getContent();
-    	dump($items);
-    	foreach ($items as $item) {
-    		dump($item);
-    	}
-    	die();
+    	// dump($items);
+    	// foreach ($items as $item) {
+    	// 	dump($item);
+    	// }
+    	// die();
     	foreach($items as $item)
     	{
     		$totalWeight = ($item->quantity * $item->associatedModel->weight);
