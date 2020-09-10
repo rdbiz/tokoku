@@ -22,7 +22,8 @@
 									<?php $i=1; ?>
 									@forelse($product->productImage as $image)
                                     <a class="{{($i == 1) ? 'active' : '' }} mb-10" href="#pro-details{{$i}}" data-toggle="tab" role="tab" aria-selected="true">
-                                        <img src="{{asset('theme/ezone/assets/img/product-details/s5.jpg')}}" alt="">
+                                        {{-- <img src="{{asset('theme/ezone/assets/img/product-details/s5.jpg')}}" alt=""> --}}
+                                        <img src="{{asset('/storage/product/'.$image->path)}}" alt="">
                                     </a>
                                     <?php $i++; ?>
                                     @empty

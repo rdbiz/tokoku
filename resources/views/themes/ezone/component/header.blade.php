@@ -163,10 +163,19 @@
         <div class="container-fluid">
             <div class="furniture-bottom-wrapper">
                 <div class="furniture-login">
+                    @guest
                     <ul>
                         <li>Get Access: <a href="{{route('login')}}">Login </a></li>
-                        <li><a href="register.html">Reg </a></li>
+                        <li><a href="{{route('register')}}">Reg </a></li>
                     </ul>
+                    @else
+                    <li><a href="{{url('/user/profile')}}">{{Auth::user()->first_name}}</a></li>
+                    <a href="{{route('logout')}}" onclick="event.preventDefault();
+                    document.getElementById('logout-form').submit();">{{__('Logout')}}</a>
+                    <form id="logout-form" action="{{route('logout')}}" method="post" style="display: none;">
+                        @csrf
+                    </form>
+                    @endguest
                 </div>
                 <div class="furniture-search">
                     <form action="{{url('/product')}}" method="GET">

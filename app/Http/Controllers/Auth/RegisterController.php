@@ -74,4 +74,13 @@ class RegisterController extends Controller
             'password' => Hash::make($data['password']),
         ]);
     }
+
+    public function showRegistrationForm()
+    {
+        if(property_exists($this, 'registerView'))
+        {
+            return view($this->registerView);
+        }
+        return $this->load_theme('auth.register');
+    }
 }
