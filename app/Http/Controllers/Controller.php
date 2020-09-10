@@ -105,9 +105,9 @@ class Controller extends BaseController
 
     	if(!empty($cityList))
     	{
-    		foreach($cities as $city)
+    		foreach($cityList as $city)
     		{
-    			$cities[$city['city_id']] = strtoupper($city['type'].' '.$city['city_name'])
+    			$cities[$city['city_id']] = strtoupper($city['type'].' '.$city['city_name']);
     		}
     	}
 

@@ -17,7 +17,9 @@ class OrderController extends Controller
     	$items = Cart::getContent();
     	$this->data['items'] = $items;
     	$this->data['totalWeight'] = $this->getTotalWeight() / 1000;
-
+        $this->data['provinces'] = $this->getProvinces();
+        var_dump($this->data['provinces']);
+        die();
     	return $this->load_theme('orders.checkout',$data);
     }
 
