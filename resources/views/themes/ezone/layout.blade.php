@@ -23,6 +23,7 @@
         <link rel="stylesheet" href="{{asset('theme/ezone/assets/css/style.css')}}">
         <link rel="stylesheet" href="{{asset('theme/ezone/assets/css/responsive.css')}}">
         <script src="{{asset('theme/ezone/assets/js/vendor/modernizr-2.8.3.min.js')}}"></script>
+        <meta name="csrf-token" content="{{ csrf_token() }}">
     </head>
     <body>
         <!--[if lt IE 8]>
@@ -33,7 +34,7 @@
         <!-- header end -->
         @yield('content')
 
-        @include('themes.ezone.component.service')
+        
 		@include('themes.ezone.component.footer')
         <!-- modal -->
         @include('themes.ezone.component.modal')
@@ -55,6 +56,7 @@
         <script src="{{asset('/theme/ezone/assets/js/owl.carousel.min.js')}}"></script>
         <script src="{{asset('/theme/ezone/assets/js/plugins.js')}}"></script>
         <script src="{{asset('/theme/ezone/assets/js/main.js')}}"></script>
+        <script src="{{asset('/theme/ezone/assets/js/app.js')}}"></script>
         <script type="text/javascript">
             $(".delete").on("click",function(){
                 return confirm("Do you want to remove this ?");

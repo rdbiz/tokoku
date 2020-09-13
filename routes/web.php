@@ -36,6 +36,7 @@ Route::post('/orders/shipping-cost', 'OrderController@shippingCost');
 Route::post('/orders/set-shipping', 'OrderController@setShipping');
 Route::get('/orders/complete', 'OrderController@complete');
 Route::get('/orders/invoice', 'OrderController@invoice');
+//Route::get('/orders/{id}/cities', 'OrderController@cities');
 Route::get('/orders/cities', 'OrderController@cities');
 
 Auth::routes();

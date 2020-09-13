@@ -36,7 +36,7 @@ class Controller extends BaseController
 
     protected function rajaOngkirRequest($resource, $params= [], $method = 'GET')
     {
-    	/**
+    	
     	$client = new \GuzzleHttp\Client();
 
 		$headers = ['key' => $this->rajaOngkirApiKey];
@@ -59,26 +59,26 @@ class Controller extends BaseController
 		$response = $client->request($method, $url, $requestParams);
 		// dd($response);
 		return json_decode($response->getBody(), true);
-		**/
-    	$client = new \GuzzleHttp\Client();
-
-		$headers = ['key' => $this->rajaOngkirApiKey];
-		$requestParams = [
-			'headers' => $headers,
-		];
-
-		$url = $this->rajaOngkirBaseUrl .'/'. $resource;
-
-		if ($params && $method == 'POST') {
-			$requestParams['form_params'] = $params;
-		} else if ($params && $method == 'GET') {
-			$query = is_array($params) ? '?'.http_build_query($params) : '';
-			$url = $this->rajaOngkirBaseUrl . $resource . $query;
-		}
 		
-		$response = $client->request($method, $url, $requestParams);
+  //   	$client = new \GuzzleHttp\Client();
+
+		// $headers = ['key' => $this->rajaOngkirApiKey];
+		// $requestParams = [
+		// 	'headers' => $headers,
+		// ];
+
+		// $url = $this->rajaOngkirBaseUrl .'/'. $resource;
+
+		// if ($params && $method == 'POST') {
+		// 	$requestParams['form_params'] = $params;
+		// } else if ($params && $method == 'GET') {
+		// 	$query = is_array($params) ? '?'.http_build_query($params) : '';
+		// 	$url = $this->rajaOngkirBaseUrl . $resource . $query;
+		// }
+		// //dd($url);
+		// $response = $client->request($method, $url, $requestParams);
 		
-		return json_decode($response->getBody(), true);
+		// return json_decode($response->getBody(), true);
     }
 
     protected function getProvinces()
@@ -111,31 +111,27 @@ class Controller extends BaseController
     	return $provinces;
     }
 
-    protected function getCities($provinceId)
-    {
-    	$cityFile = 'cities_at_'.$provinceId.'.txt';
-    	$cityFilePath = $this->uploadsFolder.'files/'.$cityFile;
+   protected function getCities($provinceId){
+		//dump($provinceId);
+		$cityFile = 'cities_at_'. $provinceId .'.txt';
+		$cityFilePath = $this->uploadsFolder. 'files/' .$cityFile;
 
-    	$isExistCitiesJson = \Storage::disk('local')->exists($cityFilePath);
+		$isExistCitiesJson = \Storage::disk('local')->exists($cityFilePath);
 
-    	if(!$isExistCitiesJson)
-    	{
-    		$response = $this->rajaOngkirRequest('city',['province'=>$provinceId]);
-    		\Storage::disk('local')->put($cityFilePath,serialize($response['rajaongkir']['results']));
-    	}
+		if (!$isExistCitiesJson){
+			$response = $this->rajaOngkirRequest('/city', ['province' => $provinceId]);
+			\Storage::disk('local')->put($cityFilePath, serialize($response['rajaongkir']['results']));
+		}
 
-    	$cityList = unserialize(\Storage::get($cityFilePath));
+		$cityList = unserialize(\Storage::get($cityFilePath));
+		
+		$cities = [];
+		if(!empty($cityList)){
+			foreach($cityList as $city){
+				$cities[$city['city_id']] = strtoupper($city['type'].' '.$city['city_name']);
+			}
+		}
 
-    	$cities = [];
-
-    	if(!empty($cityList))
-    	{
-    		foreach($cityList as $city)
-    		{
-    			$cities[$city['city_id']] = strtoupper($city['type'].' '.$city['city_name']);
-    		}
-    	}
-
-    	return $cities;
-    }
+		return $cities;
+	}
 }
