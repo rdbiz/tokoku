@@ -12,4 +12,12 @@ class ProductInventory extends Model
     {
     	return $this->belongsTo(Product::class);
     }
+
+    public static function reduceStock($productId, $qty)
+    {
+    	$inventory = self::where('product_id',$productId)->firstOrFail();
+    	$inventory->qty = $inventory->qty - $qty;
+    	//print_r($inventory->toArray());die();
+    	$inventory->save();
+    }
 }

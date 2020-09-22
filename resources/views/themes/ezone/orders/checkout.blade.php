@@ -5,9 +5,9 @@
 ?>
 <div class="checkout-area ptb-100">
 	<div class="container">
+	<form action="{{url('/orders/checkout')}}" method="post">
 		<div class="row">
 			<div class="col-lg-6 col-md-12 col-12">
-				<form action="{{url('/orders/checkout')}}" method="post">
 					@csrf
 					<div class="checkbox-form">
 						<h3>Billing Details</h3>
@@ -90,7 +90,7 @@
                             <div class="col-md-6">
                                 <div class="checkout-form-list">
                                     <label>Phone  <span class="required">*</span></label>										
-                                    <input type="text" />
+                                    <input name="phone" type="text" required />
                                 </div>
                             </div>
                             {{--<div class="col-md-12">
@@ -106,7 +106,6 @@
                             </div>--}}								
                         </div>
 					</div>
-				</form>
 			</div>
 			<div class="col-lg-6 col-md-12 col-12">
                 <div class="your-order">
@@ -148,7 +147,7 @@
                                 </tr>
                                 <tr class="cart-subtotal">
                                 	<th>Shipping Cost ({{$totalWeight}} kg)</th>
-                                	<td><select id="shipping-cost-option" required></select></td>
+                                	<td><select id="shipping-cost-option" name="shipping_service" required></select></td>
                                 </tr>
                                 <tr class="order-total">
                                     <th>Order Total</th>
@@ -194,7 +193,8 @@
                             </div>
                             <div class="order-button-payment">
                                 <input type="submit" value="Place order" />
-                            </div>								
+                            </div>
+                    </form>								
                         </div>
                     </div>
                 </div>
