@@ -340,16 +340,30 @@ class OrderController extends Controller
         if($order)
         {
             Cart::clear();
+            $this->sendEmailOrderReceived($order);
             return redirect('/orders/received/'.$order->id)->with('pesan','Thank you, Your order has been received');
         }
 
         return redirect('/orders/checkout');
     }
 
+    private function sendEmailOrderReceived($order)
+    {
+        //dd($order->customer_email);
+        $user = $order->customer_email;
+        // dd($user);
+        // $message = new \App\Mail\OrderReceived($order);
+        // \Mail::to($order->customer_email)->send($message);
+
+        \App\Jobs\SendMailOrderReceived::dispatch($order, $user);
+    }
+
     public function received($orderId)
     {
         //$this->data['order'] = Order::where('id',$orderId)->where('user_id',Auth::user()->id)->firstOrFail();
         $this->data['order'] = Order::where('id',$orderId)->firstOrFail();
+        
+        // $this->sendEmailOrderReceived($this->data['order']);
         return $this->load_theme('/orders/received',$this->data);
     }
 }
