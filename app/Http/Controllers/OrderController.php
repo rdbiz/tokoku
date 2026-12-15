@@ -260,6 +260,8 @@ class OrderController extends Controller
             $order = Order::create($orderParams);
             $cartItems = Cart::getContent();
 
+            $this->generatePaymentToken($order);
+
             if($order && $cartItems)
             {
                 foreach($cartItems as $item)
@@ -356,6 +358,40 @@ class OrderController extends Controller
         // \Mail::to($order->customer_email)->send($message);
 
         \App\Jobs\SendMailOrderReceived::dispatch($order, $user);
+    }
+
+    private function generatePaymentToken($order)
+    {
+        $this->initPaymentGateway();
+        $customerDetails = [
+            'first_name'=>$order->customer_first_name,
+            'last_name'=>$order->customer_last_name,
+            'email'=>$order->customer_email,
+            'phone'=>$order->customer_phone,
+        ];
+
+        $params = [
+            'enable_payments'=>\App\Model\Payment::PAYMENT_CHANNELS,
+            'transaction_details'=>[
+                'order_id'=>$order->code,
+                'gross_amount'=>$order->grand_total,
+            ],
+            'customer_details'=>$customerDetails,
+            'expiry'=>[
+                'start_time'=>date('Y-m-d H:i:s T'),
+                'unit'=>\App\Model\Payment::EXPIRY_UNIT,
+                'duration'=>\App\Model\Payment::EXPIRY_DURATION,
+            ],
+        ];
+
+        $snap = \Midtrans\Snap::createTransaction($params);
+        // dd($snap);die();
+        if ($snap->token) 
+        {
+            $order->payment_token = $snap->token;
+            $order->payment_url = $snap->redirect_url;
+            $order->save();
+        }
     }
 
     public function received($orderId)

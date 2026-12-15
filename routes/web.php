@@ -39,6 +39,11 @@ Route::get('/orders/invoice', 'OrderController@invoice');
 //Route::get('/orders/{id}/cities', 'OrderController@cities');
 Route::get('/orders/cities', 'OrderController@cities');
 
+Route::post('payments/notification', 'PaymentController@notification');
+Route::get('payments/completed', 'PaymentController@completed');
+Route::get('payments/failed', 'PaymentController@failed');
+Route::get('payments/unfinish', 'PaymentController@unfinish');
+
 Auth::routes();
 
 Route::get('/home', 'HomeController@index')->name('home');
